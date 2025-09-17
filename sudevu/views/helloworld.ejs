@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ELEMEN6 – Clothing Brand</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #000;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #222;
+      z-index: 1000;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+    nav a:hover, nav a.active {
+      color: #aaa;
+    }
+
+    /* Sections */
+    section {
+      display: none;
+      padding-top: 100px; /* space for navbar */
+    }
+    section.active {
+      display: block;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin: 20px 0;
+      color: #bbb;
+    }
+    .hero button {
+      background: #fff;
+      color: #000;
+      padding: 12px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .hero button:hover {
+      background: #aaa;
+    }
+
+    /* Products */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 40px 20px 60px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .product {
+      background: #111;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .product:hover {
+      transform: scale(1.05);
+    }
+    .product img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+    .product h3 {
+      text-align: center;
+      padding: 15px;
+      font-weight: 500;
+    }
+
+    /* Forms */
+    .form-container {
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 30px;
+      background: #111;
+      border-radius: 15px;
+      text-align: center;
+    }
+    .form-container h2 {
+      margin-bottom: 20px;
+    }
+    .form-container input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+    }
+    .form-container button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .form-container button:hover {
+      background: #aaa;
+    }
+
+    /* About */
+    .about {
+      max-width: 900px;
+      margin: auto;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .about h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    .about p {
+      font-size: 1.1rem;
+      color: #bbb;
+      margin-bottom: 20px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #000;
+      border-top: 1px solid #222;
+      color: #777;
+      margin-top: 40px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.5rem; }
+      .hero p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a class="active" onclick="showPage('home')">Home</a>
+    <a onclick="showPage('login')">Login</a>
+    <a onclick="showPage('register')">Register</a>
+    <a onclick="showPage('about')">About</a>
+  </nav>
+
+  <!-- Home Page -->
+  <section id="home" class="active">
+    <div class="hero">
+      <h1>ELEMEN6</h1>
+      <p>Minimal. Bold. Timeless. The future of streetwear.</p>
+      <button onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+    </div>
+
+    <div class="products" id="collection">
+      <div class="product">
+        <img src="https://old-money.com/cdn/shop/files/11_2e73736a-7b80-4691-8cb3-46c3d27bdb1d.jpg?v=1741978678&width=800" alt="Monochrome Hoodie">
+        <h3>Linen Combo (Light Green Shirt):101$ </h3>
+      </div>
+      <div class="product">
+        <img src="https://old-money.com/cdn/shop/files/13_f1db7f84-bfbb-4a1d-ae56-6d48b20cb402.jpg?v=1741978678&width=800" alt="Urban Jacket">
+        <h3>Linen Combo (Black Shirt):101$ </h3>
+      </div>
+      <div class="product">
+        <img src="https://old-money.com/cdn/shop/files/8_38ef1a94-4a20-436d-af7b-64d6b89d970d.jpg?v=1741978678&width=800" alt="Classic Tee">
+        <h3>Linen Combo (White Shirt):101$ </h3>
+      </div>
+      <div class="product">
+        <img src="https://montclairlondon.com/cdn/shop/files/4_e1877ad3-739a-41ed-916c-8fce91b88738_1400x.jpg?v=1753449712" alt="Essential Pants">
+        <h3>Linen Combo (Pink Half Sleeve Shirt):101$</h3>
+      </div>
+      <div class="product">
+        <img src="https://www.omyeese.com/cdn/shop/files/HZXYSET04.jpg?v=1738938983&width=1445" alt="Essential Pants">
+        <h3>Linen Combo (Brown Half Sleeve Shirt):101$</h3>
+      </div>
+      <div class="product">
+        <img src="https://astrea-london.com/cdn/shop/files/11_018ac04d-4324-4409-993b-0bc7f75ac665.jpg?v=1749674335" alt="Essential Pants">
+        <h3>Linen Combo (Blue Half Sleeve Shirt):101$</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Page -->
+  <section id="login">
+    <div class="form-container">
+      <h2>Login</h2>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button>Login</button>
+    </div>
+  </section>
+
+  <!-- Register Page -->
+  <section id="register">
+    <div class="form-container">
+      <h2>Create Account</h2>
+      <form id="registerForm">
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <div id="emailError" class="error"></div>
+
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <div id="passwordError" class="error"></div>
+
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <div id="confirmError" class="error"></div>
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- About Page -->
+  <section id="about">
+    <div class="about">
+      <h2>About ELEMEN6</h2>
+      <p>ELEMEN/6 is a next-generation clothing brand redefining modern streetwear with minimal aesthetics, bold designs, and timeless quality.</p>
+      <p>We believe fashion should be sustainable, versatile, and empowering. Our collection is inspired by the urban lifestyle, blending comfort and elegance for the new era.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 ELEMEN6. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Navigation
+    function showPage(pageId) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+      document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+      event.target.classList.add("active");
+      window.scrollTo({top: 0, behavior: "smooth"});
+    }
+
+    // Register Form Validation
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop form submit
+
+      let valid = true;
+
+      // Get values
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value.trim();
+      const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+      // Regex for email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      // Clear errors
+      document.getElementById("emailError").textContent = "";
+      document.getElementById("passwordError").textContent = "";
+      document.getElementById("confirmError").textContent = "";
+
+      // Validate email
+      if (!emailRegex.test(email)) {
+        document.getElementById("emailError").textContent = "Please enter a valid email address.";
+        valid = false;
+      }
+
+      // Validate password length
+      if (password.length < 6) {
+        document.getElementById("passwordError").textContent = "Password must be at least 6 characters.";
+        valid = false;
+      }
+
+      // Validate confirm password
+      if (password !== confirmPassword) {
+        document.getElementById("confirmError").textContent = "Passwords do not match.";
+        valid = false;
+      }
+
+      if (valid) {
+        alert("Registration successful!");
+        document.getElementById("registerForm").reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
